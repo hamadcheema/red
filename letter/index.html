@@ -7,40 +7,44 @@
 <meta name="description" content="A personal letter, written from the heart.">
 <title>To the Girl Who Means the World to Me</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap');
 :root{color-scheme:light;--ink:#493022;--paper:#ead9b7}
-*{box-sizing:border-box}html{background:#1c130d}
-body{margin:0;min-height:100vh;padding:clamp(24px,6vw,76px) 14px 48px;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#76563a 0,#382619 42%,#1b120c 100%);font-family:Georgia,"Palatino Linotype",serif
-.scene{width:min(900px,100%);margin:auto;position:relative}
-.sheet{position:relative;padding:clamp(42px,7vw,82px) clamp(29px,8vw,94px);background-color:var(--paper);background-image:radial-gradient(ellipse at 12% 8%,#fff5d6b8 0,transparent 25%),radial-gradient(ellipse at 88% 22%,#9a6a3538 0,transparent 28%),radial-gradient(ellipse at 35% 95%,#9b713332 0,transparent 32%),linear-gradient(112deg,transparent 0 48%,#8b683012 49%,transparent 51%),repeating-linear-gradient(0deg,#6c4a2510 0 1px,transparent 1px 4px);border:0;outline:0;transform:rotate(-.35deg);clip-path:polygon(1.2% 1%,4% .4%,7% 1.1%,10% .3%,14% 1%,18% .4%,22% 1.2%,27% .5%,31% 1.1%,36% .3%,41% 1%,46% .4%,51% 1.2%,56% .4%,61% 1%,66% .3%,71% 1.1%,76% .4%,81% 1.2%,86% .4%,91% 1%,95% .4%,98.8% 1.2%,98.2% 5%,99.1% 9%,98.4% 14%,99.2% 19%,98.5% 24%,99.2% 29%,98.4% 34%,99.1% 39%,98.4% 44%,99.2% 49%,98.4% 54%,99.1% 59%,98.3% 64%,99.2% 69%,98.5% 74%,99.1% 79%,98.3% 84%,99.2% 89%,98.4% 94%,99% 98.8%,95% 98.2%,91% 99.1%,86% 98.3%,81% 99.2%,76% 98.4%,71% 99.1%,66% 98.3%,61% 99.2%,56% 98.4%,51% 99.1%,46% 98.3%,41% 99.2%,36% 98.4%,31% 99.1%,26% 98.3%,21% 99.2%,16% 98.4%,11% 99.1%,6% 98.3%,1% 99%,1.7% 95%,.8% 90%,1.5% 85%,.7% 80%,1.5% 75%,.8% 70%,1.6% 65%,.8% 60%,1.5% 55%,.7% 50%,1.5% 45%,.8% 40%,1.6% 35%,.8% 30%,1.5% 25%,.7% 20%,1.5% 15%,.8% 10%,1.5% 5%);filter:drop-shadow(0 22px 22px #0009) drop-shadow(0 3px 4px #0008)}
+*{box-sizing:border-box}
+html{background:#1c130d}
+body{margin:0;min-height:100vh;padding:clamp(24px,5vw,64px) 14px 48px;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#76563a 0,#382619 42%,#1b120c 100%);font-family:'Lora',Georgia,serif}
+.scene{width:min(790px,100%);margin:auto;position:relative}
+.sheet{position:relative;padding:clamp(42px,7vw,76px) clamp(28px,8vw,82px);background-color:var(--paper);background-image:radial-gradient(ellipse at 12% 8%,#fff5d6b8 0,transparent 25%),radial-gradient(ellipse at 88% 22%,#9a6a3538 0,transparent 28%),radial-gradient(ellipse at 35% 95%,#9b713332 0,transparent 32%),repeating-linear-gradient(0deg,transparent 0 34px,#8b683018 35px,#8b683018 36px);border:0;outline:0;transform:rotate(-.25deg);clip-path:polygon(1.2% 1%,4% .4%,7% 1.1%,10% .3%,14% 1%,18% .4%,22% 1.2%,27% .5%,31% 1.1%,36% .3%,41% 1%,46% .4%,51% 1.2%,56% .4%,61% 1%,66% .3%,71% 1.1%,76% .4%,81% 1.2%,86% .4%,91% 1%,95% .4%,98.8% 1.2%,98.2% 5%,99.1% 9%,98.4% 14%,99.2% 19%,98.5% 24%,99.2% 29%,98.4% 34%,99.1% 39%,98.4% 44%,99.2% 49%,98.4% 54%,99.1% 59%,98.3% 64%,99.2% 69%,98.5% 74%,99.1% 79%,98.3% 84%,99.2% 89%,98.4% 94%,99% 98.8%,95% 98.2%,91% 99.1%,86% 98.3%,81% 99.2%,76% 98.4%,71% 99.1%,66% 98.3%,61% 99.2%,56% 98.4%,51% 99.1%,46% 98.3%,41% 99.2%,36% 98.4%,31% 99.1%,26% 98.3%,21% 99.2%,16% 98.4%,11% 99.1%,6% 98.3%,1% 99%,1.7% 95%,.8% 90%,1.5% 85%,.7% 80%,1.5% 75%,.8% 70%,1.6% 65%,.8% 60%,1.5% 55%,.7% 50%,1.5% 45%,.8% 40%,1.6% 35%,.8% 30%,1.5% 25%,.7% 20%,1.5% 15%,.8% 10%,1.5% 5%);filter:drop-shadow(0 22px 22px #0009) drop-shadow(0 3px 4px #0008)}
 .sheet:before,.sheet:after{display:none}
-.topline{display:flex;justify-content:center;gap:12px;align-items:center;color:#98734d;font-size:.78rem;letter-spacing:.08em;padding-bottom:13px;margin-bottom:28px;font-style:italic}
-.date{text-align:right;font-style:italic;color:#795b3c;font-size:.95rem;margin-bottom:28px}
-h1{text-align:center;font-weight:normal;font-family:Georgia,"Palatino Linotype",serif;font-size:clamp(1.9rem,5.7vw,3rem);line-height:1.25;margin:0 auto 18px;max-width:650px;letter-spacing:-.045em}
-.subtitle{text-align:center;font-style:italic;color:#76583c;font-size:.96rem}
-.flourish{text-align:center;color:#9b7440;letter-spacing:.38em;margin:26px 0 30px;font-size:1.05rem}
-.letter-body{max-width:680px;margin:auto}
-p{font-size:clamp(1.05rem,2.1vw,1.2rem);line-height:1.9;margin:0 0 17px;text-align:left;overflow-wrap:anywhere;font-family:Georgia,"Palatino Linotype",serif
-.dropcap:first-letter{float:left;font-size:3.5em;line-height:.8;padding:8px 8px 0 0;color:#794b2d}
-.closing{margin-top:38px;font-style:italic}
-.signature{font-family:"Brush Script MT","Segoe Script","URW Chancery L",cursive;font-size:2.5rem;color:#713a2b;margin-top:4px}
-.heart{color:#8e3028}.seal-wrap{display:flex;justify-content:center;margin:38px 0 -10px}
+.topline{text-align:center;color:#9b694b;font-family:'Caveat',cursive;font-size:1.45rem;letter-spacing:.04em;padding-bottom:10px;margin-bottom:28px;border-bottom:1px dashed #a77c555c}
+.date{text-align:right;font-family:'Lora',serif;font-style:italic;color:#795b3c;font-size:.88rem;margin-bottom:20px}
+h1{text-align:center;font-weight:600;font-family:'Caveat',cursive;font-size:clamp(2.8rem,8vw,4.4rem);line-height:1.02;margin:0 auto 12px;max-width:620px;letter-spacing:0;color:#633b2b}
+.subtitle{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:#8b6547;font-size:1.22rem}
+.flourish{text-align:center;color:#9b7440;letter-spacing:.38em;margin:22px 0 27px;font-size:1.05rem}
+.letter-body{max-width:610px;margin:auto}
+.salutation{font-family:'Caveat',cursive;font-size:2rem;font-weight:600;margin:0 0 12px;color:#75452f}
+p{font-family:'Lora',Georgia,serif;font-size:clamp(1rem,2.25vw,1.13rem);font-weight:400;line-height:1.92;margin:0 0 17px;text-align:left;overflow-wrap:anywhere;color:#493022}
+.dropcap:first-letter{float:left;font-family:'Cormorant Garamond',serif;font-size:3.5em;line-height:.8;padding:8px 8px 0 0;color:#794b2d}
+.closing{margin-top:34px;font-style:italic}
+.signature{font-family:'Caveat',cursive;font-size:3rem;font-weight:600;color:#713a2b;margin-top:0;line-height:1}
+.heart{color:#8e3028}
+.seal-wrap{display:flex;justify-content:center;margin:34px 0 -8px}
 .seal{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;color:#e8cda2;font-size:1.6rem;background:radial-gradient(circle at 35% 28%,#b34e3e 0,#842b25 48%,#4e1718 100%);box-shadow:inset 0 2px 5px #f4b18b70,inset 0 -5px 9px #310d0d99,0 5px 9px #42251466;border:3px double #d2a06a}
-.footer{text-align:center;color:#d6bd98;font:10px/1.6 Georgia,serif;letter-spacing:.28em;text-transform:uppercase;margin-top:28px}
-@media(max-width:520px){.sheet{padding:35px 27px}.topline{font-size:.58rem;letter-spacing:.12em}.sheet:before{inset:11px}.sheet:after{inset:16px}p{line-height:1.82}}
+.footer{text-align:center;color:#d6bd98;font:10px/1.6 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;margin-top:25px}
+@media(max-width:520px){body{padding:22px 8px 36px}.sheet{padding:34px 25px}.topline{font-size:1.25rem}.date{font-size:.8rem}p{line-height:1.82}.flourish{margin:18px 0 23px}}
 @media print{html,body{background:white;padding:0}.sheet{box-shadow:none;min-height:100vh}.footer{display:none}}
-
 #letter-content[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="letter-content">
 <main class="scene"><article class="sheet">
-<div class="topline"><span>✦ A personal correspondence ✦</span><span>Private &amp; cherished</span></div>
-<div class="date">Written with affection, from the heart</div>
+<div class="topline">A little piece of my heart, written just for you ♥</div>
+<div class="date">For you, always</div>
 <h1>To the girl who means the world to me <span class="heart">♥</span></h1>
 <div class="subtitle">A message for someone irreplaceable</div>
 <div class="flourish">— ❦ —</div>
 <div class="letter-body">
+<div class="salutation">My dearest,</div>
 <p class="dropcap">Idk what you think about my feelings for you. I can't really express in words ke aap mere liye kitni special hain. Maybe main apni feelings properly express nahi kar pata, but you mean the world to me.</p>
 <p>I wish you could see yourself through my eyes so you could understand how important you are to me.</p>
 <p>Ik we fight a lot. Kabhi choti choti baaton par, kabhi misunderstandings ki wajah se, aur kabhi sirf is liye ke hum ek dusre ki baat samajh nahi paate.</p>
