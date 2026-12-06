@@ -42,7 +42,9 @@ p{font-size:clamp(1.03rem,2.1vw,1.16rem);line-height:1.95;margin:0 0 17px;text-a
 #letter-content[hidden]{display:none}
 </style>
 </head>
-<body>\n<section id="lockscreen" aria-label="Locked letter"><div class="lock-card"><div class="lock-emblem">✦ ❦ ✦</div><h1>A Letter Sealed for You</h1><p>This little letter is private.<br>Enter the secret PIN to open it.</p><form id="unlock-form"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Four digit PIN" required><button id="unlock" type="submit">UNSEAL THE LETTER</button><p id="lock-error" role="alert"></p></form><div class="lock-emblem" style="font-size:1.2rem;margin:16px 0 0">♥</div></div></section>\n<div id="letter-content" hidden>
+<body>
+<section id="lockscreen" aria-label="Locked letter"><div class="lock-card"><div class="lock-emblem">✦ ❦ ✦</div><h1>A Letter Sealed for You</h1><p>This little letter is private.<br>Enter the secret PIN to open it.</p><form id="unlock-form"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Four digit PIN" required><button id="unlock" type="submit">UNSEAL THE LETTER</button><p id="lock-error" role="alert"></p></form><div class="lock-emblem" style="font-size:1.2rem;margin:16px 0 0">♥</div></div></section>
+<div id="letter-content" hidden>
 <main class="scene"><article class="sheet">
 <div class="topline"><span>✦ A personal correspondence ✦</span><span>Private &amp; cherished</span></div>
 <div class="date">Written with affection, from the heart</div>
@@ -68,4 +70,8 @@ p{font-size:clamp(1.03rem,2.1vw,1.16rem);line-height:1.95;margin:0 0 17px;text-a
 </div>
 <div class="seal-wrap"><div class="seal" aria-label="Decorative wax seal">♥</div></div>
 </article><div class="footer">Sealed with affection · A letter for someone special</div></main>
-</div>\n<script>\n(function(){const form=document.getElementById("unlock-form");const field=document.getElementById("pin");const error=document.getElementById("lock-error");form.addEventListener("submit",function(event){event.preventDefault();if(field.value==="2479"){document.getElementById("lockscreen").remove();document.getElementById("letter-content").hidden=false;}else{error.textContent="That PIN is not correct. Please try again.";field.value="";field.focus();}});})();\n</script>\n</body></html>
+</div>
+<script>
+(function(){const form=document.getElementById("unlock-form");const field=document.getElementById("pin");const error=document.getElementById("lock-error");form.addEventListener("submit",function(event){event.preventDefault();if(field.value==="2479"){document.getElementById("lockscreen").remove();document.getElementById("letter-content").hidden=false;}else{error.textContent="That PIN is not correct. Please try again.";field.value="";field.focus();}});})();
+</script>
+</body></html>
