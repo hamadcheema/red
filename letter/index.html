@@ -29,9 +29,20 @@ p{font-size:clamp(1.03rem,2.1vw,1.16rem);line-height:1.95;margin:0 0 17px;text-a
 .footer{text-align:center;color:#d6bd98;font:10px/1.6 Georgia,serif;letter-spacing:.28em;text-transform:uppercase;margin-top:28px}
 @media(max-width:520px){.sheet{padding:35px 27px}.topline{font-size:.58rem;letter-spacing:.12em}.sheet:before{inset:11px}.sheet:after{inset:16px}p{line-height:1.82}}
 @media print{html,body{background:white;padding:0}.sheet{box-shadow:none;min-height:100vh}.footer{display:none}}
+
+#lockscreen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#6d4b30 0,#302014 58%,#160e09 100%);color:#ead7b4;font-family:Georgia,"Times New Roman",serif}
+.lock-card{width:min(420px,100%);padding:38px 30px;text-align:center;background:linear-gradient(145deg,#ead9b6,#d7bd8d);color:#3e2b1b;border:1px solid #b18b58;outline:1px solid #e9d7b0;outline-offset:-9px;box-shadow:0 24px 70px #0009}
+.lock-emblem{font-size:2.2rem;color:#8c342b;margin-bottom:12px}
+.lock-card h1{font-size:1.9rem;margin:0 0 10px;font-weight:normal}
+.lock-card p{font-size:1rem;line-height:1.6;margin:0 0 20px}
+#pin{width:100%;padding:14px;border:1px solid #987448;background:#f7edda;color:#382619;font:1.2rem Georgia,serif;letter-spacing:.45em;text-align:center;outline:none}
+#unlock{width:100%;margin-top:13px;padding:13px;border:1px solid #6c3427;background:#78352c;color:#f6e5c5;font:1rem Georgia,serif;letter-spacing:.12em;cursor:pointer}
+#unlock:hover{background:#5f2923}
+#lock-error{min-height:22px;margin:12px 0 0!important;color:#8b2e26;font-size:.9rem!important}
+#letter-content[hidden]{display:none}
 </style>
 </head>
-<body>
+<body>\n<section id="lockscreen" aria-label="Locked letter"><div class="lock-card"><div class="lock-emblem">✦ ❦ ✦</div><h1>A Letter Sealed for You</h1><p>This little letter is private.<br>Enter the secret PIN to open it.</p><form id="unlock-form"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Four digit PIN" required><button id="unlock" type="submit">UNSEAL THE LETTER</button><p id="lock-error" role="alert"></p></form><div class="lock-emblem" style="font-size:1.2rem;margin:16px 0 0">♥</div></div></section>\n<div id="letter-content" hidden>
 <main class="scene"><article class="sheet">
 <div class="topline"><span>✦ A personal correspondence ✦</span><span>Private &amp; cherished</span></div>
 <div class="date">Written with affection, from the heart</div>
@@ -57,4 +68,4 @@ p{font-size:clamp(1.03rem,2.1vw,1.16rem);line-height:1.95;margin:0 0 17px;text-a
 </div>
 <div class="seal-wrap"><div class="seal" aria-label="Decorative wax seal">♥</div></div>
 </article><div class="footer">Sealed with affection · A letter for someone special</div></main>
-</body></html>
+</div>\n<script>\n(function(){const form=document.getElementById("unlock-form");const field=document.getElementById("pin");const error=document.getElementById("lock-error");form.addEventListener("submit",function(event){event.preventDefault();if(field.value==="2479"){document.getElementById("lockscreen").remove();document.getElementById("letter-content").hidden=false;}else{error.textContent="That PIN is not correct. Please try again.";field.value="";field.focus();}});})();\n</script>\n</body></html>
