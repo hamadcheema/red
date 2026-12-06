@@ -1,0 +1,1 @@
+PIN-protected access middleware is enabled for this Pages project.
