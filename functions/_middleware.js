@@ -1,12 +1,6 @@
 const COOKIE = "letter_access";
 const SESSION_SECONDS = 60 * 60 * 12;
 
-function b64url(bytes) {
-  let binary = "";
-  for (const byte of new Uint8Array(bytes)) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
-}
-
 async function sign(value, secret) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -15,18 +9,19 @@ async function sign(value, secret) {
     false,
     ["sign"]
   );
-  return b64url(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value)));
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function validSession(request, secret) {
   const raw = request.headers.get("Cookie") || "";
-  const match = raw.match(new RegExp("(?:^|;\\\\s*)" + COOKIE + "=([^;]+)"));
-  if (!match) return false;
-  const parts = match[1].split(".");
-  if (parts.length !== 2 || !/^\\d+$/.test(parts[0])) return false;
-  if (Number(parts[0]) < Math.floor(Date.now() / 1000)) return false;
-  const expected = await sign(parts[0], secret);
-  return parts[1] === expected;
+  const entry = raw.split(";").map(part => part.trim()).find(part => part.startsWith(COOKIE + "="));
+  if (!entry) return false;
+  const parts = entry.slice(COOKIE.length + 1).split(".");
+  if (parts.length !== 2) return false;
+  const expires = Number(parts[0]);
+  if (!Number.isSafeInteger(expires) || expires < Math.floor(Date.now() / 1000)) return false;
+  return parts[1] === await sign(parts[0], secret);
 }
 
 function loginPage(error = false) {
