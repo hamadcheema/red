@@ -39,7 +39,7 @@ button{position:relative;margin-top:15px;width:100%;padding:14px;border:1px soli
 button:hover{background:#5f2923}
 .error{position:relative;color:#9a3028;font-size:.9rem;margin:13px 0 0}
 .foot{position:relative;margin:23px 0 0;color:#98734d;font-size:1.2rem}
-</style></head><body><main class="card"><div class="orn">— ❦ —</div><h1>A little letter, just for you <span style="color:#8e3028">♥</span></h1><p class="note">I wrote something from my heart.<br>It's only for you. Enter the little secret to open it.</p><form method="POST" action="/__unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="Four-digit PIN" required autofocus><button type="submit">Open my letter ♥</button></form>${error ? '<p class="error" role="alert">That wasn't quite right. Try the secret again.</p>' : ''}<div class="foot">sealed with love</div></main></body></html>`, {
+</style></head><body><main class="card"><div class="orn">— ❦ —</div><h1>A little letter, just for you <span style="color:#8e3028">♥</span></h1><p class="note">I wrote something from my heart.<br>It's only for you. Enter the little secret to open it.</p><form method="POST" action="/__unlock"><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="Four-digit PIN" required autofocus><button type="submit">Open my letter ♥</button></form>${error ? "<p class=\"error\" role=\"alert\">That wasn't quite right. Try the secret again.</p>" : ''}<div class="foot">sealed with love</div></main></body></html>`, {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   });
