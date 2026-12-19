@@ -421,3 +421,13 @@ body::before{
 @media(prefers-reduced-motion:reduce){
   .hero h1,.page-hero h1,.hero .eyebrow,.hero .hero-copy,.hero .hero-actions,.hero .hero-note{animation:none!important}
 }
+
+
+/* Game showcase refinements */
+.showcase-card{overflow:hidden}
+.showcase-card img{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.showcase-card:hover img{transform:scale(1.045)}
+.showcase-placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 42%,rgba(200,16,46,.2),transparent 58%),linear-gradient(135deg,#1a1d25,#0e1015);color:var(--text)}
+.showcase-placeholder span{font-size:clamp(25px,4vw,42px);font-weight:850;letter-spacing:.16em;color:var(--trs-gold,var(--red))}
+.showcase-placeholder small{font-size:9px;letter-spacing:1.8px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.showcase-card img{transition:none}}
