@@ -431,3 +431,21 @@ body::before{
 .showcase-placeholder span{font-size:clamp(25px,4vw,42px);font-weight:850;letter-spacing:.16em;color:var(--trs-gold,var(--red))}
 .showcase-placeholder small{font-size:9px;letter-spacing:1.8px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.showcase-card img{transition:none}}
+
+
+/* Game project showcase polish */
+.showcase-card{
+  overflow:hidden;
+}
+.showcase-card img{
+  transition:transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.showcase-card:hover img{
+  transform:scale(1.035);
+}
+@media(prefers-reduced-motion:reduce){
+  .showcase-card img{
+    transition:none!important;
+    transform:none!important;
+  }
+}
