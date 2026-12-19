@@ -59,7 +59,25 @@
       </div>
     </div></section>
     <!-- ADMIN:projects:START -->
-<section class="section showcase-section" data-trs-section="projects"><div class="container"><div class="section-heading"><div><p class="eyebrow">SELECTED PROJECTS</p><h2>Games we’ve brought to life.</h2></div></div><div class="showcase-grid"><article class="showcase-card"><img src="assets/uploads/1797667804536-icon.png" alt="Airplane Simulator" loading="lazy"><div class="showcase-card-copy"><h3>Airplane Simulator</h3><p>Experience the thrill of flying an aircraft with realistic controls and immersive flight gameplay.</p></div></article><article class="showcase-card"><img src="assets/uploads/1797667864970-ArmyTruck.png" alt="Army Truck" loading="lazy"><div class="showcase-card-copy"><h3>Army Truck</h3><p>Take control of a military truck and complete challenging driving missions across different terrains.</p></div></article><article class="showcase-card"><img src="assets/uploads/1797667921996-BikeRacing.png" alt="Bike Race" loading="lazy"><div class="showcase-card-copy"><h3>Bike Race</h3><p>Race through challenging tracks, overcome obstacles, and test your riding skills.</p></div></article><article class="showcase-card"><img src="assets/uploads/1797668437912-CarRobot.png" alt="Car Robot" loading="lazy"><div class="showcase-card-copy"><h3>Car Robot</h3><p>Experience an exciting combination of car driving and robot transformation in an action-packed game.</p></div></article><article class="showcase-card"><div class="showcase-placeholder" role="img" aria-label="Bus Simulator project image coming soon"><span aria-hidden="true">BUS</span><small>PROJECT IMAGE COMING SOON</small></div><div class="showcase-card-copy"><h3>Bus Simulator</h3><p>Take the driver’s seat, navigate city roads, and experience an engaging bus driving simulation.</p></div></article></div></div></section>
+    <section class="section showcase-section" data-trs-section="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">SELECTED PROJECTS</p><h2>Games we’ve brought to life.</h2></div>
+          <div class="showcase-controls" aria-label="Project carousel controls">
+            <button class="showcase-arrow" type="button" data-showcase-prev aria-label="Show previous projects" disabled>←</button>
+            <button class="showcase-arrow" type="button" data-showcase-next aria-label="Show next projects">→</button>
+          </div>
+        </div>
+        <div class="showcase-viewport">
+          <div class="showcase-grid" data-showcase-track tabindex="0" aria-label="Game projects">
+            <article class="showcase-card"><img src="assets/uploads/1797667804536-icon.png" alt="Airplane Simulator" loading="lazy"><div class="showcase-card-copy"><h3>Airplane Simulator</h3><p>Experience the thrill of flying an aircraft with realistic controls and immersive flight gameplay.</p></div></article>
+            <article class="showcase-card"><img src="assets/uploads/1797667864970-ArmyTruck.png" alt="Army Truck" loading="lazy"><div class="showcase-card-copy"><h3>Army Truck</h3><p>Take control of a military truck and complete challenging driving missions across different terrains.</p></div></article>
+            <article class="showcase-card"><img src="assets/uploads/1797667921996-BikeRacing.png" alt="Bike Race" loading="lazy"><div class="showcase-card-copy"><h3>Bike Race</h3><p>Race through challenging tracks, overcome obstacles, and test your riding skills.</p></div></article>
+            <article class="showcase-card"><img src="assets/uploads/1797668437912-CarRobot.png" alt="Car Robot" loading="lazy"><div class="showcase-card-copy"><h3>Car Robot</h3><p>Experience an exciting combination of car driving and robot transformation in an action-packed game.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
 <!-- ADMIN:projects:END -->
     <!-- ADMIN:social:START -->
     <!-- ADMIN:social:END -->
@@ -69,4 +87,27 @@
   </main>
   <footer class="site-footer"><div class="container footer-top"><a class="brand" href="/"><img class="brand-logo" src="favicon.svg" alt="" width="31" height="31"><span>THE RED <b>SPARROW</b></span></a><p>Independent Unity game development.</p><div class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> The Red Sparrow</span><span>Made for play.</span></div></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="/assets/motion.js" defer></script></body></html>
+<script src="/assets/motion.js" defer></script>
+<script>
+(() => {
+  const track = document.querySelector('[data-showcase-track]');
+  const previous = document.querySelector('[data-showcase-prev]');
+  const next = document.querySelector('[data-showcase-next]');
+  if (!track || !previous || !next) return;
+  const step = () => {
+    const card = track.querySelector('.showcase-card');
+    if (!card) return track.clientWidth;
+    return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  };
+  previous.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script></body></html>
